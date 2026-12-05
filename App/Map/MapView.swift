@@ -57,7 +57,7 @@ struct NativeMapView: UIViewRepresentable {
             mapView = map
             let link = CADisplayLink(target: self, selector: #selector(tick))
             link.preferredFramesPerSecond = 60
-            RunLoop.main.add(link, forMode: .common)
+            link.add(to: .main, forMode: .common)
             displayLink = link
         }
 
@@ -76,7 +76,7 @@ struct NativeMapView: UIViewRepresentable {
             }
         }
 
-        private func clearPuck() {
+        fileprivate func clearPuck() {
             if let annotation = puckAnnotation {
                 mapView?.removeAnnotation(annotation)
                 puckAnnotation = nil
@@ -84,7 +84,7 @@ struct NativeMapView: UIViewRepresentable {
             puckView = nil
         }
 
-        private func updatePuck(fix: GPSFix) {
+        fileprivate func updatePuck(fix: GPSFix) {
             guard let mapView else { return }
             if puckAnnotation == nil {
                 let annotation = MLNPointAnnotation()
