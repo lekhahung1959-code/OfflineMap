@@ -3,13 +3,13 @@ import CoreLocation
 import UIKit
 
 @MainActor
-final class LocationService: NSObject, CLLocationManagerDelegate, ObservableObject {
+final class LocationService: NSObject, @preconcurrency CLLocationManagerDelegate, ObservableObject {
     private let manager = CLLocationManager()
     private var oneShotContinuation: CheckedContinuation<GPSFix?, Never>?
     private var oneShotTimer: Timer?
     private var backgroundTestRunning = false
     private var backgroundTestActive = false
-    private var backgroundTestObserved = false
+    private var backgroundTestDidObserve = false
     private var updating = false
     private var stopAfterOneShot = true
 
@@ -26,7 +26,7 @@ final class LocationService: NSObject, CLLocationManagerDelegate, ObservableObje
     var servicesEnabled: Bool { CLLocationManager.locationServicesEnabled() }
     var isTracking: Bool { updating }
     var backgroundUpdatesConfigured: Bool { manager.allowsBackgroundLocationUpdates }
-    var backgroundTestObserved: Bool { backgroundTestObserved }
+    var backgroundTestObserved: Bool { backgroundTestDidObserve }
 
     override init() {
         super.init()
@@ -39,7 +39,7 @@ final class LocationService: NSObject, CLLocationManagerDelegate, ObservableObje
             Task { @MainActor in
                 guard let self, self.backgroundTestActive else { return }
                 self.backgroundTestRunning = true
-                self.backgroundTestObserved = true
+                self.backgroundTestDidObserve = true
             }
         }
         NotificationCenter.default.addObserver(forName: UIApplication.willEnterForegroundNotification, object: nil, queue: .main) { [weak self] _ in
@@ -127,8 +127,8 @@ final class LocationService: NSObject, CLLocationManagerDelegate, ObservableObje
     func beginBackgroundTest() {
         backgroundFixCount = 0
         backgroundTestActive = true
-        backgroundTestObserved = UIApplication.shared.applicationState == .background
-        backgroundTestRunning = backgroundTestObserved
+        backgroundTestDidObserve = UIApplication.shared.applicationState == .background
+        backgroundTestRunning = backgroundTestDidObserve
         start(background: true)
     }
 
