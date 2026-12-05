@@ -44,7 +44,7 @@ struct NativeMapView: UIViewRepresentable {
     }
 
     @MainActor
-    final class Coordinator: NSObject, MLNMapViewDelegate {
+    final class Coordinator: NSObject, @preconcurrency MLNMapViewDelegate {
         var model: AppModel
         private var displayLink: CADisplayLink?
         private weak var mapView: MLNMapView?
@@ -129,7 +129,7 @@ struct NativeMapView: UIViewRepresentable {
             model.mapDidFail(error.localizedDescription)
         }
 
-        func mapView(_ mapView: MLNMapView, shouldChangeFromCamera oldCamera: MLNMapCamera, toCamera newCamera: MLNMapCamera) -> Bool {
+        func mapView(_ mapView: MLNMapView, shouldChangeFrom oldCamera: MLNMapCamera, to newCamera: MLNMapCamera) -> Bool {
             model.userDidPan()
             return true
         }
