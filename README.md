@@ -1,4 +1,4 @@
-# Bản Đồ Offline cho iPhone
+# Bản Đồ Offline cho iPhone và android
 
 Ứng dụng iOS native viết bằng SwiftUI + MapLibre Native, xem bản đồ vector OpenStreetMap/Protomaps **chỉ quanh Việt Nam**, có tòa nhà 3D, GPS theo dõi và nút **Kiểm tra** để tự chẩn đoán trên iPhone.
 
