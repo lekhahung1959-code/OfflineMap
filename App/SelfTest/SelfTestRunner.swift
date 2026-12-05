@@ -130,7 +130,7 @@ final class SelfTestRunner: ObservableObject {
     private func runWithTimeout(_ check: SelfTestCheck, timeout: TimeInterval) async -> SelfTestResult {
         await AsyncTimeout.run(
             seconds: timeout,
-            operation: { await check.run(context) },
+            operation: { await check.run(self.context) },
             onTimeout: {
                 check.result(
                     status: .fail,
