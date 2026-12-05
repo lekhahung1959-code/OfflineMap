@@ -27,8 +27,8 @@ targets:
     sources:
       - path: App
         excludes:
-          - App/Resources
-          - App/Info.plist
+          - Resources
+          - Info.plist
       - path: App/Resources/styles
         type: folder
         buildPhase: resources
