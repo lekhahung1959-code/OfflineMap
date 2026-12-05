@@ -106,8 +106,12 @@ jobs:
           fi
           plutil -p "$APP/Info.plist"
           /usr/libexec/PlistBuddy -c 'Print :UIBackgroundModes:0' "$APP/Info.plist" | grep -x location
-          /usr/libexec/PlistBuddy -c 'Print :UIFileSharingEnabled' "$APP/Info.plist" | grep -x YES
-          /usr/libexec/PlistBuddy -c 'Print :LSSupportsOpeningDocumentsInPlace' "$APP/Info.plist" | grep -x YES
+          FILE_SHARING=$(/usr/libexec/PlistBuddy -c 'Print :UIFileSharingEnabled' "$APP/Info.plist")
+          echo "UIFileSharingEnabled=$FILE_SHARING"
+          echo "$FILE_SHARING" | grep -Eq '^(YES|true|1)$'
+          OPEN_IN_PLACE=$(/usr/libexec/PlistBuddy -c 'Print :LSSupportsOpeningDocumentsInPlace' "$APP/Info.plist")
+          echo "LSSupportsOpeningDocumentsInPlace=$OPEN_IN_PLACE"
+          echo "$OPEN_IN_PLACE" | grep -Eq '^(YES|true|1)$'
 
       - name: Package unsigned IPA
         run: |
