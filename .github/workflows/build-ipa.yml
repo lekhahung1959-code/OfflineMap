@@ -1,0 +1,132 @@
+name: Build unsigned IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 45
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_INSTALL_CLEANUP: 1
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Generate and verify local styles
+        run: |
+          npm ci
+          npm run styles
+          npm run check:styles
+
+      - name: Verify map archive is not bundled
+        run: |
+          if find App -type f \( -name '*.pmtiles' -o -name '*.mbtiles' \) | grep -q .; then
+            echo "ERROR: map archive found inside App resources" >&2
+            exit 1
+          fi
+          test -f App/Resources/geo/vietnam.geojson
+          test -f "App/Resources/fonts/Noto Sans Regular/7680-7935.pbf"
+          test -f App/Resources/sprites/light@2x.png
+          test -f App/Resources/sprites/dark@2x.png
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate --spec project.yml
+
+      - name: Show toolchain
+        run: |
+          xcodebuild -version
+          xcodegen --version
+          node --version
+
+      - name: Run unit tests
+        run: |
+          xcodebuild \
+            -project OfflineMap.xcodeproj \
+            -scheme OfflineMap \
+            -configuration Debug \
+            -destination 'platform=iOS Simulator,name=iPhone 17,OS=latest' \
+            -derivedDataPath build-tests \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            test
+
+      - name: Build unsigned Release app
+        run: |
+          xcodebuild \
+            -project OfflineMap.xcodeproj \
+            -scheme OfflineMap \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Verify app bundle
+        run: |
+          APP="build/Build/Products/Release-iphoneos/OfflineMap.app"
+          test -d "$APP"
+          test -f "$APP/Info.plist"
+          test -d "$APP/Frameworks/MapLibre.framework"
+          test -d "$APP/styles"
+          test -d "$APP/fonts"
+          test -d "$APP/sprites"
+          test -d "$APP/geo"
+          if find "$APP" -type f -name '*.pmtiles' | grep -q .; then
+            echo "ERROR: PMTiles archive was bundled into the app" >&2
+            exit 1
+          fi
+          plutil -p "$APP/Info.plist"
+          /usr/libexec/PlistBuddy -c 'Print :UIBackgroundModes:0' "$APP/Info.plist" | grep -x location
+          /usr/libexec/PlistBuddy -c 'Print :UIFileSharingEnabled' "$APP/Info.plist" | grep -x YES
+          /usr/libexec/PlistBuddy -c 'Print :LSSupportsOpeningDocumentsInPlace' "$APP/Info.plist" | grep -x YES
+
+      - name: Package unsigned IPA
+        run: |
+          rm -rf Payload OfflineMap.ipa SHA256SUMS.txt
+          mkdir -p Payload
+          cp -R "build/Build/Products/Release-iphoneos/OfflineMap.app" Payload/
+          find Payload -type d -name '_CodeSignature' -prune -exec rm -rf {} +
+          find Payload -type f -name 'embedded.mobileprovision' -delete
+          zip -r -X OfflineMap.ipa Payload >/dev/null
+          shasum -a 256 OfflineMap.ipa > SHA256SUMS.txt
+          ls -lh OfflineMap.ipa
+          cat SHA256SUMS.txt
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: OfflineMap-unsigned-ipa
+          path: |
+            OfflineMap.ipa
+            SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 14
