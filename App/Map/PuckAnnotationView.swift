@@ -33,8 +33,8 @@ final class PuckAnnotationView: MLNAnnotationView {
         layer.addSublayer(dotLayer)
         let path = UIBezierPath()
         path.move(to: CGPoint(x: 50, y: 31))
-        path.addLineTo(to: CGPoint(x: 43, y: 48))
-        path.addLineTo(to: CGPoint(x: 57, y: 48))
+        path.addLine(to: CGPoint(x: 43, y: 48))
+        path.addLine(to: CGPoint(x: 57, y: 48))
         path.close()
         coneLayer.frame = bounds
         coneLayer.path = path.cgPath
