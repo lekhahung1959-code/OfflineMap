@@ -476,17 +476,24 @@ final class AppModel: ObservableObject {
         mapView?.style?.layer(withIdentifier: "buildings-3d")?.isVisible = use3D
         if use3D {
             if let fix = displayFix ?? latestFix, fix.hasValidCourse { smoothedHeading = fix.course }
-            mapView?.pitch = 60
+            setPitch(60)
         } else {
             mapView?.setDirection(0, animated: true)
-            mapView?.pitch = 0
+            setPitch(0)
         }
     }
 
     func toggle3D() {
         show3D.toggle()
         mapView?.style?.layer(withIdentifier: "buildings-3d")?.isVisible = show3D
-        mapView?.pitch = show3D ? 60 : 0
+        setPitch(show3D ? 60 : 0)
+    }
+
+    private func setPitch(_ pitch: CGFloat, animated: Bool = false) {
+        guard let mapView else { return }
+        let camera = mapView.camera
+        camera.pitch = max(mapView.minimumPitch, min(mapView.maximumPitch, pitch))
+        mapView.setCamera(camera, animated: animated)
     }
 
     func setThemeMode(_ mode: ThemeMode) {
@@ -641,7 +648,7 @@ final class AppModel: ObservableObject {
                 }
                 mapView.direction = smoothedHeading
             }
-            mapView.pitch = show3D ? 60 : 0
+            setPitch(show3D ? 60 : 0)
             mapView.setCenter(fix.coordinate, zoomLevel: targetZoom, animated: false)
             if simulationActive {
                 simulationCameraSamples += 1
@@ -671,7 +678,7 @@ final class AppModel: ObservableObject {
         let oldCenter = mapView.centerCoordinate
         let oldZoom = mapView.zoomLevel
         let oldDirection = mapView.direction
-        let oldPitch = mapView.pitch
+        let oldPitch = mapView.camera.pitch
         let oldFollow = followEnabled
         let buildingLayer = mapView.style?.layer(withIdentifier: "buildings-3d")
         let oldBuildingVisibility = buildingLayer?.isVisible
@@ -685,7 +692,7 @@ final class AppModel: ObservableObject {
         mapFullyRendered = false
         mapView.setCenter(CLLocationCoordinate2D(latitude: 21.0285, longitude: 105.8542), zoomLevel: 16.5, animated: false)
         mapView.direction = 0
-        mapView.pitch = 60
+        setPitch(60)
         await waitForMapRender(deadline: deadline)
         let hanoiRendered = mapFullyRendered && mapError == nil
         let hanoiBuildings = mapView.visibleFeatures(in: rect, styleLayerIdentifiers: ["buildings-3d"]).count
@@ -707,7 +714,7 @@ final class AppModel: ObservableObject {
         )
         mapView.setCenter(oldCenter, zoomLevel: oldZoom, animated: false)
         mapView.direction = oldDirection
-        mapView.pitch = oldPitch
+        setPitch(oldPitch)
         buildingLayer?.isVisible = oldBuildingVisibility ?? show3D
         followEnabled = oldFollow
         cachedMapProbe = result
@@ -730,8 +737,8 @@ final class AppModel: ObservableObject {
     }
 
     private func labelSamples(mapView: MLNMapView, layers: [String]) -> [String] {
-        mapView.visibleFeatures(in: mapView.bounds, styleLayerIdentifiers: layers).compactMap { feature -> String? in
-            guard let attributes = feature.attributes as? [String: Any] else { return nil }
+        mapView.visibleFeatures(in: mapView.bounds, styleLayerIdentifiers: Set(layers)).compactMap { feature -> String? in
+            let attributes: [String: Any] = feature.attributes
             for key in ["name", "name:vi", "name_vn"] {
                 if let value = attributes[key] as? String, !value.isEmpty { return value }
             }
@@ -744,7 +751,7 @@ final class AppModel: ObservableObject {
         followEnabled = false
         autoFollowTask?.cancel()
         if let mapView {
-            performanceCamera = (mapView.centerCoordinate, mapView.zoomLevel, mapView.direction, mapView.pitch)
+            performanceCamera = (mapView.centerCoordinate, mapView.zoomLevel, mapView.direction, mapView.camera.pitch)
         }
         performanceMemoryBefore = AppFormatting.physicalFootprint()
         performanceProbeStart = Date()
@@ -759,7 +766,7 @@ final class AppModel: ObservableObject {
         let angle = elapsed * 0.35
         mapView.setCenter(CLLocationCoordinate2D(latitude: 21.0285 + sin(angle) * 0.004, longitude: 105.8542 + cos(angle) * 0.005), zoomLevel: 16.5 + sin(angle * 0.7) * 0.25, animated: false)
         mapView.direction = (angle * 180 / Double.pi).truncatingRemainder(dividingBy: 360)
-        mapView.pitch = 60
+        setPitch(60)
         _ = now
     }
 
@@ -784,7 +791,7 @@ final class AppModel: ObservableObject {
         } else if let mapView, let camera = performanceCamera {
             mapView.setCenter(camera.center, zoomLevel: camera.zoom, animated: false)
             mapView.direction = camera.direction
-            mapView.pitch = camera.pitch
+            setPitch(camera.pitch)
         }
         performanceCamera = nil
     }
