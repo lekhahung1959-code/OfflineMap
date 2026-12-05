@@ -1,0 +1,13 @@
+{
+  "name": "offline-map-ios",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "styles": "node tools/make-styles.mjs",
+    "check:styles": "node tools/check-styles.mjs"
+  },
+  "dependencies": {
+    "@protomaps/basemaps": "5.7.2"
+  }
+}

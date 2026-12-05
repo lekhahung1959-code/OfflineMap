@@ -1,0 +1,9 @@
+Natural Earth
+https://www.naturalearthdata.com/
+
+Natural Earth data is in the public domain. You may use it for any purpose
+without permission or attribution, although attribution is appreciated.
+
+This project uses the Natural Earth 1:50m admin-0 countries dataset
+(ne_50m_admin_0_countries) and extracts the Viet Nam feature for the map mask,
+outline, and point-in-polygon checks.

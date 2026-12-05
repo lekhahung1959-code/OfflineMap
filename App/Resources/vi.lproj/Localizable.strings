@@ -1,0 +1,125 @@
+/* App */
+"app.name" = "Bản Đồ Offline";
+"map.user_location" = "Vị trí của bạn";
+
+/* Themes and activities */
+"theme.system" = "Theo hệ thống";
+"theme.light" = "Sáng";
+"theme.dark" = "Tối";
+"activity.automotive" = "Ô tô";
+"activity.fitness" = "Đi bộ / chạy bộ";
+"activity.other" = "Xe máy / khác";
+
+/* GPS */
+"gps.not_started" = "Chưa bật GPS";
+"gps.always" = "GPS: Luôn luôn";
+"gps.when_in_use" = "GPS: Khi dùng ứng dụng";
+"gps.denied" = "Quyền vị trí bị từ chối";
+"gps.not_determined" = "Chưa cấp quyền vị trí";
+"gps.tracking" = "Đang nhận GPS";
+"gps.outside" = "Vị trí nằm ngoài Việt Nam";
+"gps.stale" = "Mất GPS · dữ liệu cũ";
+"gps.simulation" = "GPS giả lập";
+"location.services_off" = "Dịch vụ định vị đang tắt. Hãy bật trong Cài đặt > Quyền riêng tư & Bảo mật > Định vị.";
+"location.permission_denied" = "Quyền vị trí bị từ chối. Hãy mở Cài đặt > Bản Đồ Offline > Vị trí.";
+
+/* Map */
+"map.no_archive" = "Chưa có file bản đồ PMTiles hợp lệ.";
+"map.invalid_file" = "File bản đồ hỏng hoặc chưa chép xong.";
+"map.loading" = "Đang tải bản đồ offline…";
+"map.ready" = "Bản đồ offline sẵn sàng";
+"map.error" = "Không vẽ được bản đồ";
+"map.attribution" = "© OpenStreetMap contributors · Protomaps · Natural Earth";
+"map.zoom_range" = "zoom %@–%@";
+"map.pmtiles_v3" = "PMTiles v3";
+
+/* Controls */
+"control.zoom_in" = "Phóng to";
+"control.zoom_out" = "Thu nhỏ";
+"control.recenter" = "Định tâm lại";
+"control.north" = "Bản đồ 2D/3D, Hướng Bắc";
+"control.theme" = "Đổi sáng/tối";
+"control.settings" = "Cài đặt";
+"control.self_test" = "Kiểm tra";
+"control.start_gps" = "Bật GPS";
+"control.stop_gps" = "Tắt GPS";
+"control.simulate" = "GPS giả lập";
+"control.stop_simulation" = "Dừng giả lập";
+"control.3d" = "Bật/tắt tòa nhà 3D";
+"control.follow_on" = "Đang theo dõi";
+"control.follow_off" = "Đã tạm dừng theo dõi";
+"control.files" = "Mở app Tệp";
+"control.choose_map" = "Chọn file bản đồ";
+
+/* Onboarding */
+"onboarding.title" = "Chép bản đồ Việt Nam vào iPhone";
+"onboarding.step1" = "1. Mở app Tệp > Trên iPhone > Bản Đồ Offline.";
+"onboarding.step2" = "2. Chép file vietnam.pmtiles vào thư mục đó.";
+"onboarding.step3" = "3. Quay lại ứng dụng và chạm Kiểm tra.";
+"onboarding.note" = "File bản đồ khoảng 504 MB, không nằm trong IPA. Khi ký lại cùng Bundle ID, dữ liệu trong Documents được giữ lại.";
+
+/* Settings */
+"settings.title" = "Cài đặt";
+"settings.appearance" = "Giao diện";
+"settings.navigation" = "Đi đường";
+"settings.auto_follow" = "Tự định tâm lại sau 8 giây";
+"settings.keep_awake" = "Giữ màn hình sáng khi đi đường";
+"settings.background_gps" = "GPS chạy nền";
+"settings.background_note" = "Cần quyền “Luôn luôn”. GPS nền có thể làm nhanh hết pin.";
+"settings.request_always" = "Xin quyền Luôn luôn";
+"settings.full_accuracy" = "Xin vị trí chính xác";
+"settings.activity" = "Kiểu hoạt động";
+"settings.privacy" = "Quyền riêng tư";
+"settings.exact_coordinates" = "Gồm tọa độ chính xác trong báo cáo";
+"settings.exact_note" = "Mặc định báo cáo chỉ làm tròn tới 2 chữ số thập phân (~1 km).";
+"settings.data" = "Dữ liệu bản đồ";
+"settings.rescan" = "Quét lại thư mục Tệp";
+"settings.about" = "Giới thiệu & giấy phép";
+"settings.done" = "Xong";
+"settings.logs" = "Nhật ký ứng dụng";
+"settings.licenses" = "Dữ liệu © OpenStreetMap contributors (ODbL) qua Protomaps. Ranh giới Natural Earth (public domain). MapLibre Native BSD-2-Clause. Noto Sans OFL. Đầy đủ giấy phép nằm trong app/licenses.";
+"settings.free_account" = "Apple ID miễn phí: tối đa 3 app sideload; chứng chỉ hết hạn sau 7 ngày. Ký lại thay vì gỡ app để giữ dữ liệu bản đồ trong Documents.";
+
+/* Logs */
+"logs.title" = "Nhật ký ứng dụng";
+"logs.empty" = "Chưa có nhật ký.";
+
+/* Self test */
+"selftest.title" = "Kiểm tra ứng dụng";
+"selftest.run_all" = "Chạy tất cả";
+"selftest.running" = "Đang chạy…";
+"selftest.copy" = "Sao chép báo cáo";
+"selftest.share" = "Chia sẻ báo cáo (.txt)";
+"selftest.copied" = "Đã sao chép báo cáo";
+"selftest.group.system" = "A. Hệ thống";
+"selftest.group.data" = "B. Dữ liệu bản đồ";
+"selftest.group.offline" = "C. Offline & vẽ bản đồ";
+"selftest.group.map" = "D. Bản đồ 3D & tiếng Việt";
+"selftest.group.gps" = "E. GPS & chạy nền";
+"selftest.group.performance" = "F. Hiệu năng";
+"selftest.status.pass" = "Đạt";
+"selftest.status.warning" = "Cảnh báo";
+"selftest.status.fail" = "Lỗi";
+"selftest.status.skipped" = "Bỏ qua";
+"selftest.status.running" = "Đang chạy";
+"selftest.fix" = "Cách sửa";
+"selftest.quick_done" = "Đã chạy kiểm tra nhanh";
+"selftest.background_start" = "Bắt đầu thử nền 60 giây";
+"selftest.background_instruction" = "Khóa màn hình hoặc mở app khác trong 60 giây, rồi quay lại đây.";
+"selftest.background_running" = "Đang thử nền…";
+"selftest.report_title" = "BÁO CÁO KIỂM TRA BẢN ĐỒ OFFLINE";
+"selftest.run_group" = "Chạy nhóm %@";
+"selftest.background_section" = "Thử GPS chạy nền";
+"selftest.duration" = "%.2f giây";
+"selftest.rerun" = "Chạy lại bài này";
+"selftest.open_settings" = "Mở Cài đặt ứng dụng";
+
+/* Common */
+"common.close" = "Đóng";
+"common.ok" = "OK";
+"common.cancel" = "Huỷ";
+"common.retry" = "Chạy lại";
+"common.seconds" = "giây";
+"common.unknown" = "Không rõ";
+"common.yes" = "Có";
+"common.no" = "Không";
