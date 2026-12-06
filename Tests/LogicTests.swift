@@ -58,6 +58,17 @@ final class LogicTests: XCTestCase {
         }
     }
 
+    func testBundledRuntimeStyleUsesPMTilesFileURL() throws {
+        let archiveURL = try XCTUnwrap(FileLocator.bundledArchiveURL)
+        let runtimeURL = try StyleLoader.styleURL(theme: .light, archiveURL: archiveURL)
+        let data = try Data(contentsOf: runtimeURL)
+        let object = try JSONSerialization.jsonObject(with: data) as? [String: Any]
+        let sources = object?["sources"] as? [String: Any]
+        let protomaps = sources?["protomaps"] as? [String: Any]
+        XCTAssertEqual(protomaps?["url"] as? String, "pmtiles://\(archiveURL.absoluteString)")
+        XCTAssertTrue(archiveURL.absoluteString.hasPrefix("file:///"))
+    }
+
     func testRuntimeStyleURLsUseLocalFiles() throws {
         let archiveURL = FileManager.default.temporaryDirectory.appendingPathComponent("vietnam.pmtiles")
         for theme in MapTheme.allCases {

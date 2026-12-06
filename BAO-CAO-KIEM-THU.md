@@ -23,7 +23,7 @@ Ngày lập: **05/12/2026** (Asia/Saigon)
 | Unit test host logic | ✅ | 8/8 test logic chạy bằng harness Linux với stub CoreLocation/định dạng; geometry và style dùng tài nguyên thật. |
 | Timeout self-test | ✅ | Harness Linux xác nhận bài nhanh thắng, bài chậm bị timeout và nhận cancellation; 2 unit test iOS đã thêm cho CI. |
 | Runtime style URL | ✅ | Style light/dark sinh URL riêng theo archive; glyph/sprite bắt đầu bằng `file://`, tile đúng dạng `pmtiles://file:///...`. |
-| Bản đồ tích hợp | ✅ | `FileLocator` tìm `Bundle.main/data-vietnam-z15.pmtiles` và ưu tiên archive này trước Documents. |
+| Bản đồ tích hợp | ✅ | `FileLocator` tìm `Bundle.main/Map/data-vietnam-z15.pmtiles` và ưu tiên archive này trước Documents. |
 | Unit test bundle | ✅ | Đã thêm test kiểm tra resource tồn tại, đúng 503.793.055 byte, header zoom 0–15 và được chọn đầu tiên. |
 | PMTiles header | ✅ | Magic/version/offset/toàn vẹn hợp lệ; 503.793.055 byte; center 105.7861815, 15.9642335. |
 | PMTiles structure | ✅ | `go-pmtiles verify` hoàn tất. |

@@ -44,8 +44,8 @@ targets:
       - path: App/Resources/licenses
         type: folder
         buildPhase: resources
-      - path: data-vietnam-z15.pmtiles
-        type: file
+      - path: App/Resources/Map
+        type: folder
         buildPhase: resources
       - path: App/Resources/Assets.xcassets
       - path: App/Resources/vi.lproj

@@ -46,7 +46,7 @@ Workflow sẽ:
 
 - cài Node/Go/XcodeGen;
 - sinh và kiểm tra style offline;
-- tải/extract `data-vietnam-z15.pmtiles` từ Protomaps nếu file chưa có;
+- tạo thư mục `App/Resources/Map` và tải/extract `data-vietnam-z15.pmtiles` vào đó nếu file chưa có;
 - kiểm tra kích thước và SHA-256 của bản đồ;
 - tạo Xcode project;
 - chạy unit test trên iPhone Simulator;

@@ -24,8 +24,8 @@
 "location.permission_denied" = "Quyền vị trí bị từ chối. Hãy mở Cài đặt > Bản Đồ Offline > Vị trí.";
 
 /* Map */
-"map.no_archive" = "Chưa có file bản đồ PMTiles hợp lệ.";
-"map.invalid_file" = "File bản đồ hỏng hoặc chưa chép xong.";
+"map.no_archive" = "Không tìm thấy bản đồ Việt Nam tích hợp trong ứng dụng.";
+"map.invalid_file" = "Bản đồ tích hợp bị hỏng hoặc bản IPA không đúng phiên bản.";
 "map.loading" = "Đang tải bản đồ offline…";
 "map.ready" = "Bản đồ offline sẵn sàng";
 "map.error" = "Không vẽ được bản đồ";
@@ -48,15 +48,13 @@
 "control.3d" = "Bật/tắt tòa nhà 3D";
 "control.follow_on" = "Đang theo dõi";
 "control.follow_off" = "Đã tạm dừng theo dõi";
-"control.files" = "Mở app Tệp";
-"control.choose_map" = "Chọn file bản đồ";
+"control.choose_map" = "Chọn file bản đồ (nâng cao)";
 
 /* Onboarding */
-"onboarding.title" = "Chép bản đồ Việt Nam vào iPhone";
-"onboarding.step1" = "1. Mở app Tệp > Trên iPhone > Bản Đồ Offline.";
-"onboarding.step2" = "2. Chép file vietnam.pmtiles vào thư mục đó.";
-"onboarding.step3" = "3. Quay lại ứng dụng và chạm Kiểm tra.";
-"onboarding.note" = "File bản đồ khoảng 504 MB, không nằm trong IPA. Khi ký lại cùng Bundle ID, dữ liệu trong Documents được giữ lại.";
+"onboarding.title" = "Không tìm thấy bản đồ tích hợp";
+"onboarding.step1" = "Bản đồ Việt Nam maxzoom 15 đã được nhúng trong IPA và tự mở khi khởi động app.";
+"onboarding.step2" = "Nếu thấy màn hình này, hãy cài lại file OfflineMap.ipa mới nhất; không cần chép file hay dùng Google Drive.";
+"onboarding.note" = "Chỉ dùng “Chọn file bản đồ” nếu bạn muốn thử một archive PMTiles khác. Ứng dụng mặc định luôn dùng bản đồ tích hợp.";
 
 /* Settings */
 "settings.title" = "Cài đặt";
@@ -73,12 +71,12 @@
 "settings.exact_coordinates" = "Gồm tọa độ chính xác trong báo cáo";
 "settings.exact_note" = "Mặc định báo cáo chỉ làm tròn tới 2 chữ số thập phân (~1 km).";
 "settings.data" = "Dữ liệu bản đồ";
-"settings.rescan" = "Quét lại thư mục Tệp";
+"settings.rescan" = "Quét lại dữ liệu bản đồ";
 "settings.about" = "Giới thiệu & giấy phép";
 "settings.done" = "Xong";
 "settings.logs" = "Nhật ký ứng dụng";
 "settings.licenses" = "Dữ liệu © OpenStreetMap contributors (ODbL) qua Protomaps. Ranh giới Natural Earth (public domain). MapLibre Native BSD-2-Clause. Noto Sans OFL. Đầy đủ giấy phép nằm trong app/licenses.";
-"settings.free_account" = "Apple ID miễn phí: tối đa 3 app sideload; chứng chỉ hết hạn sau 7 ngày. Ký lại thay vì gỡ app để giữ dữ liệu bản đồ trong Documents.";
+"settings.free_account" = "Apple ID miễn phí: tối đa 3 app sideload; chứng chỉ hết hạn sau 7 ngày. Bản đồ đã nằm trong IPA nên bạn chỉ cần ký/cài lại ứng dụng.";
 
 /* Logs */
 "logs.title" = "Nhật ký ứng dụng";

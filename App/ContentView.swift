@@ -42,7 +42,7 @@ struct ContentView: View {
 
                 if model.selectedArchive?.isValid != true {
                     ScrollView {
-                        OnboardingView(onChooseFile: { showPicker = true }, onOpenFiles: { model.openFilesApp() }, onSelfTest: { showSelfTest = true })
+                        OnboardingView(onChooseFile: { showPicker = true }, onSelfTest: { showSelfTest = true })
                     }
                 }
 

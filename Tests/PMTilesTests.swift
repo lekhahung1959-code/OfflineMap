@@ -2,6 +2,22 @@ import XCTest
 @testable import OfflineMap
 
 final class PMTilesTests: XCTestCase {
+    func testBundledVietnamArchiveIsPresent() throws {
+        let url = try XCTUnwrap(Bundle.main.url(forResource: "data-vietnam-z15", withExtension: "pmtiles"))
+        let values = try url.resourceValues(forKeys: [.fileSizeKey])
+        XCTAssertEqual(values.fileSize, 503_793_055)
+        let header = try PMTilesHeaderParser.parse(fileURL: url)
+        XCTAssertEqual(header.minZoom, 0)
+        XCTAssertEqual(header.maxZoom, 15)
+    }
+
+    func testBundledArchiveIsSelectedFirst() throws {
+        let bundled = try XCTUnwrap(FileLocator.bundledArchiveURL)
+        let preferred = try XCTUnwrap(FileLocator.preferredArchive())
+        XCTAssertEqual(preferred.url, bundled)
+        XCTAssertTrue(preferred.isValid)
+    }
+
     func testHilbertTileIDsMatchSpecExamples() {
         XCTAssertEqual(PMTilesDiagnostics.hilbertTileID(z: 0, x: 0, y: 0), 0)
         XCTAssertEqual(PMTilesDiagnostics.hilbertTileID(z: 1, x: 0, y: 0), 1)

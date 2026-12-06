@@ -29,7 +29,7 @@ Không có server, web/PWA, tài khoản, API key, quảng cáo, cloud sync, tì
 ## Cấu trúc
 
 - `App/` — mã nguồn ứng dụng.
-- `App/Resources/` — style, font, sprite, GeoJSON, biểu tượng, giấy phép.
+- `App/Resources/` — style, font, sprite, GeoJSON, biểu tượng, giấy phép; thư mục `Map/` chứa PMTiles do workflow tạo.
 - `Tests/` — unit test cho logic và bản đồ tích hợp.
 - `tools/` — sinh/kiểm tra style và ghi chú chuẩn bị dữ liệu.
 - `project.yml` — cấu hình XcodeGen; đưa PMTiles vào tài nguyên app.

@@ -168,21 +168,6 @@ final class AppModel: ObservableObject {
             RotatingLog.shared.log("Location error: \(message)")
         }
         refreshArchives()
-        if let bookmarked = FileLocator.resolveBookmark() {
-            if let match = archives.first(where: { $0.url == bookmarked }) {
-                selectedArchive = match
-            } else {
-                let accessing = bookmarked.startAccessingSecurityScopedResource()
-                let archive = makeArchive(from: bookmarked)
-                if archive.header != nil {
-                    archives.append(archive)
-                    selectedArchive = archive
-                    if accessing { scopedArchiveURL = bookmarked }
-                } else if accessing {
-                    bookmarked.stopAccessingSecurityScopedResource()
-                }
-            }
-        }
         RotatingLog.shared.log("App launched; maps found=\(archives.count); selected=\(selectedArchive?.name ?? "none")")
     }
 
@@ -223,19 +208,19 @@ final class AppModel: ObservableObject {
         let previousHeaderError = selectedArchive?.headerError
         let previousArchiveURL = selectedArchive?.url
         let previousWasValid = selectedArchive?.isValid == true
-        let documents = FileLocator.scanDocuments()
-        archives = documents
+        let discovered = FileLocator.scanArchives()
+        archives = discovered
         if let selectedArchive {
-            if let match = documents.first(where: { $0.url == selectedArchive.url }) {
+            if let match = discovered.first(where: { $0.url == selectedArchive.url }) {
                 self.selectedArchive = match
             } else if isExternalArchive(selectedArchive.url), FileManager.default.fileExists(atPath: selectedArchive.url.path) {
                 if !archives.contains(where: { $0.url == selectedArchive.url }) { archives.append(selectedArchive) }
             } else {
                 if let old = scopedArchiveURL { old.stopAccessingSecurityScopedResource(); scopedArchiveURL = nil }
-                self.selectedArchive = documents.first
+                self.selectedArchive = discovered.first
             }
         } else {
-            selectedArchive = documents.first
+            selectedArchive = discovered.first
         }
         if let selectedArchive, !selectedArchive.isValid {
             mapError = selectedArchive.headerError
@@ -263,7 +248,6 @@ final class AppModel: ObservableObject {
             if archive.url.startAccessingSecurityScopedResource() { scopedArchiveURL = archive.url }
         }
         selectedArchive = archive
-        FileLocator.saveBookmark(archive.url)
         reloadStyle()
         RotatingLog.shared.log("Selected map: \(archive.name), \(archive.sizeDescription)")
     }
@@ -295,7 +279,8 @@ final class AppModel: ObservableObject {
     }
 
     private func isExternalArchive(_ url: URL) -> Bool {
-        !url.standardizedFileURL.path.hasPrefix(FileLocator.documentsDirectory.standardizedFileURL.path + "/")
+        if url == FileLocator.bundledArchiveURL { return false }
+        return !url.standardizedFileURL.path.hasPrefix(FileLocator.documentsDirectory.standardizedFileURL.path + "/")
     }
 
     func initialStyle() -> (url: URL?, isMapStyle: Bool) {
@@ -590,11 +575,6 @@ final class AppModel: ObservableObject {
         guard let url = URL(string: UIApplication.openSettingsURLString) else { return }
         UIApplication.shared.open(url)
     }
-    func openFilesApp() {
-        guard let url = URL(string: "shareddocuments://") else { return }
-        UIApplication.shared.open(url)
-    }
-
     func showAttribution() {
         guard let mapView else { return }
         mapView.showAttribution(mapView)

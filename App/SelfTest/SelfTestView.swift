@@ -138,11 +138,6 @@ private struct ResultRow: View {
                         Text(hintText).font(.footnote.weight(.medium)).foregroundStyle(.orange)
                     }
                     .buttonStyle(.plain)
-                } else if result.id.hasPrefix("data.") {
-                    Button(action: { model.openFilesApp() }) {
-                        Text(hintText).font(.footnote.weight(.medium)).foregroundStyle(.orange)
-                    }
-                    .buttonStyle(.plain)
                 } else {
                     Text(hintText).font(.footnote.weight(.medium)).foregroundStyle(.orange)
                 }

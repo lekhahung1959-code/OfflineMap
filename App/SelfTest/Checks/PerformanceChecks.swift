@@ -10,7 +10,7 @@ struct FPSCheck: SelfTestCheck {
     func run(_ context: SelfTestContext) async -> SelfTestResult {
         context.model.performanceSample = nil
         guard context.model.hasUsableMap else {
-            return result(status: .fail, message: "Bản đồ dữ liệu chưa vẽ xong nên chưa thể đo FPS.", fixHint: "Chép file bản đồ và chạy nhóm Offline & vẽ bản đồ trước, rồi chạy lại bài FPS.")
+            return result(status: .fail, message: "Bản đồ tích hợp chưa vẽ xong nên chưa thể đo FPS.", fixHint: "Chạy nhóm Offline & vẽ bản đồ trước, rồi chạy lại bài FPS.")
         }
         context.model.startPerformanceProbe()
         try? await Task.sleep(nanoseconds: 10_300_000_000)
@@ -58,7 +58,7 @@ struct DocumentsWriteCheck: SelfTestCheck {
             try FileManager.default.removeItem(at: url)
             guard read == text else { return result(status: .fail, message: "Nội dung đọc lại không khớp.", fixHint: "Kiểm tra dung lượng trống và quyền truy cập Tệp.") }
             if let archive = context.model.selectedArchive, !FileManager.default.fileExists(atPath: archive.url.path) {
-                return result(status: .fail, message: "File bản đồ không còn sau bài ghi/đọc.", fixHint: "Chép lại file bản đồ; không gỡ app.")
+                return result(status: .fail, message: "Bản đồ tích hợp không còn sau bài ghi/đọc.", fixHint: "Cài lại OfflineMap.ipa bản all-in-one mới nhất.")
             }
             return result(status: .pass, message: "Ghi, đọc và xóa đúng file thử thành công; file bản đồ vẫn còn.")
         } catch {

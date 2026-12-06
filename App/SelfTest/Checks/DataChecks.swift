@@ -2,15 +2,15 @@ import Foundation
 
 struct ArchivePresenceCheck: SelfTestCheck {
     let id = "data.presence"
-    let title = "Tìm file bản đồ trong Tệp"
+    let title = "Bản đồ Việt Nam tích hợp"
     let group = SelfTestGroup.data
     let isQuick = true
 
     func run(_ context: SelfTestContext) async -> SelfTestResult {
         context.model.refreshArchives()
         guard let archive = context.model.selectedArchive, archive.isValid else {
-            let detail = context.model.selectedArchive?.headerError ?? "Không thấy file .pmtiles hợp lệ trong Documents."
-            return result(status: .fail, message: detail, fixHint: "Mở Tệp > Trên iPhone > Bản Đồ Offline, chép vietnam.pmtiles vào đó rồi chạy lại.")
+            let detail = context.model.selectedArchive?.headerError ?? "Không thấy data-vietnam-z15.pmtiles trong app bundle."
+            return result(status: .fail, message: detail, fixHint: "Cài lại OfflineMap.ipa bản all-in-one mới nhất rồi chạy lại; không cần chép file bản đồ.")
         }
         let names = context.model.archives.map(\.name).joined(separator: ", ")
         return result(status: .pass, message: "Đã chọn \(archive.name), \(archive.sizeDescription).", metrics: ["Các file tìm thấy": names])
@@ -25,7 +25,7 @@ struct HeaderIntegrityCheck: SelfTestCheck {
 
     func run(_ context: SelfTestContext) async -> SelfTestResult {
         guard let archive = context.model.selectedArchive else {
-            return result(status: .fail, message: "Chưa có file bản đồ để đọc.", fixHint: "Chép file vietnam.pmtiles vào Tệp > Trên iPhone > Bản Đồ Offline.")
+            return result(status: .fail, message: "Chưa có bản đồ tích hợp để đọc.", fixHint: "Cài lại OfflineMap.ipa bản all-in-one mới nhất.")
         }
         do {
             let header = try PMTilesHeaderParser.parse(fileURL: archive.url)
@@ -47,7 +47,7 @@ struct HeaderIntegrityCheck: SelfTestCheck {
                 metrics: metrics
             )
         } catch {
-            return result(status: .fail, message: error.localizedDescription, fixHint: "Chép lại file vietnam.pmtiles từ máy tính; không được ngắt kết nối khi đang chép.")
+            return result(status: .fail, message: error.localizedDescription, fixHint: "Bản đồ tích hợp bị hỏng. Hãy tải/cài lại OfflineMap.ipa và gửi báo cáo này.")
         }
     }
 }
@@ -60,7 +60,7 @@ struct SampleTilesCheck: SelfTestCheck {
 
     func run(_ context: SelfTestContext) async -> SelfTestResult {
         guard let archive = context.model.selectedArchive else {
-            return result(status: .fail, message: "Chưa có file bản đồ.", fixHint: "Chép vietnam.pmtiles vào Tệp > Trên iPhone > Bản Đồ Offline.")
+            return result(status: .fail, message: "Chưa có bản đồ tích hợp.", fixHint: "Cài lại OfflineMap.ipa bản all-in-one mới nhất.")
         }
         do {
             let reader = try PMTilesDiagnostics(fileURL: archive.url)
@@ -83,11 +83,11 @@ struct SampleTilesCheck: SelfTestCheck {
             return result(
                 status: status,
                 message: missing.isEmpty ? "Đọc \(count) tile mẫu, giải nén OK; có đủ layer chính." : "Thiếu layer: \(missing.joined(separator: ", ")).",
-                fixHint: missing.isEmpty ? nil : "File bản đồ không đúng schema Protomaps. Hãy dùng file vietnam.pmtiles đi kèm ứng dụng.",
+                fixHint: missing.isEmpty ? nil : "Bản đồ tích hợp không đúng schema Protomaps. Hãy dùng OfflineMap.ipa chính thức và gửi báo cáo này.",
                 metrics: ["Layer": layers.sorted().joined(separator: ", "), "Dữ liệu giải nén": AppFormatting.bytes(UInt64(totalBytes))]
             )
         } catch {
-            return result(status: .fail, message: error.localizedDescription, fixHint: "File có thể bị hỏng hoặc chưa chép xong. Hãy chép lại vietnam.pmtiles.")
+            return result(status: .fail, message: error.localizedDescription, fixHint: "Bản đồ tích hợp có thể bị hỏng. Hãy tải/cài lại OfflineMap.ipa và gửi báo cáo này.")
         }
     }
 }

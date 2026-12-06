@@ -1,9 +1,7 @@
 import SwiftUI
-import UIKit
 
 struct OnboardingView: View {
     let onChooseFile: () -> Void
-    let onOpenFiles: () -> Void
     let onSelfTest: () -> Void
 
     var body: some View {
@@ -15,16 +13,13 @@ struct OnboardingView: View {
                 .font(.title2.bold())
             Text(NSLocalizedString("onboarding.step1", comment: ""))
             Text(NSLocalizedString("onboarding.step2", comment: ""))
-            Text(NSLocalizedString("onboarding.step3", comment: ""))
             Text(NSLocalizedString("onboarding.note", comment: ""))
                 .font(.footnote)
                 .foregroundStyle(.secondary)
             HStack(spacing: 10) {
-                Button(NSLocalizedString("control.choose_map", comment: ""), action: onChooseFile)
-                    .buttonStyle(.borderedProminent)
-                Button(NSLocalizedString("control.files", comment: ""), action: onOpenFiles)
-                    .buttonStyle(.bordered)
                 Button(NSLocalizedString("control.self_test", comment: ""), action: onSelfTest)
+                    .buttonStyle(.borderedProminent)
+                Button(NSLocalizedString("control.choose_map", comment: ""), action: onChooseFile)
                     .buttonStyle(.bordered)
             }
             .font(.subheadline.weight(.semibold))
