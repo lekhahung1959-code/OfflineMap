@@ -3,31 +3,26 @@
 ## Trước khi cài
 
 - Bạn đang có **3 app sideload** với Apple ID miễn phí. Muốn cài app này, hãy **xóa/tắt một app sideload cũ** để trống 1 chỗ.
-- Chứng chỉ Apple ID miễn phí hết hạn sau **7 ngày**. Khi hết hạn, hãy **ký/cài đè lại**, không gỡ app.
-- **Gỡ app sẽ mất file bản đồ** trong Documents. Ký lại cùng Bundle ID thì dữ liệu được giữ.
-- Bundle ID mặc định: `com.namson.offlinemap`. Nếu công cụ sideload đổi Bundle ID, dữ liệu cũ có thể không còn được nhận.
+- Chứng chỉ Apple ID miễn phí hết hạn sau **7 ngày**. Khi hết hạn, hãy **ký/cài đè lại**, không cần gỡ app.
+- iPhone cần khoảng **1 GB trống** để cài bản all-in-one chứa bản đồ ~504 MB.
+- Bundle ID mặc định: `com.namson.offlinemap`. Nếu công cụ sideload đổi Bundle ID, hãy dùng cùng Bundle ID khi cài lại.
 
 ## 1. Cài ứng dụng
 
 1. Mở AltStore/AltServer trên máy tính.
-2. Chọn file `OfflineMap.ipa` chưa ký.
+2. Chọn file `OfflineMap.ipa` bản all-in-one chưa ký.
 3. Đăng nhập Apple ID miễn phí khi công cụ yêu cầu.
-4. Chọn iPhone XS/XR của bạn rồi bấm **Install**.
+4. Chọn iPhone của bạn rồi bấm **Install**.
 5. Trên iPhone, mở **Cài đặt > Cài đặt chung > VPN & Quản lý thiết bị**, tin cậy nhà phát triển nếu iPhone yêu cầu.
 6. Mở **Bản Đồ Offline**.
 
 Nếu AltStore báo đủ 3 app, hãy gỡ/tắt một app sideload cũ rồi thử lại.
 
-## 2. Chép bản đồ
+## 2. Bản đồ đã có sẵn
 
-Làm theo `HUONG-DAN-CHEP-BAN-DO.md`. File bản đồ khoảng **504 MB**, không nằm trong IPA.
+**Không cần chép file, không cần Google Drive, không cần mở app Tệp.** Bản đồ Việt Nam maxzoom 15 nằm trong IPA và tự được chọn khi app khởi động.
 
-Sau khi chép:
-
-1. Mở lại Bản Đồ Offline.
-2. Bấm nút **Kiểm tra** (biểu tượng dấu tích/khiên).
-3. Bấm **Chạy tất cả**.
-4. Nếu thấy ❌, đọc dòng **Cách sửa** và chạy lại.
+Nếu app hiển thị màn hình “Không tìm thấy bản đồ tích hợp”, hãy cài lại `OfflineMap.ipa` mới nhất rồi mở **Kiểm tra > Chạy tất cả**.
 
 ## 3. Dùng bản đồ
 
@@ -43,10 +38,10 @@ Kéo bản đồ bằng tay sẽ tạm dừng theo dõi. App tự định tâm l
 
 ## 4. Thử offline thật
 
-1. Chép xong file bản đồ và mở bản đồ thành công.
+1. Mở Bản Đồ Offline và chờ bản đồ hiển thị.
 2. Bật **Chế độ máy bay**.
 3. Tắt Wi‑Fi.
-4. Mở Bản Đồ Offline, zoom từ toàn quốc xuống Hà Nội/Hải Phòng.
+4. Mở lại Bản Đồ Offline, zoom từ toàn quốc xuống Hà Nội/Hải Phòng.
 5. Mở **Kiểm tra > Chạy tất cả**.
 
 Nếu vẫn có mạng, bài kiểm tra sẽ hiện ⚠️ nhắc bạn bật máy bay.
@@ -76,7 +71,11 @@ Báo cáo mặc định chỉ làm tròn tọa độ còn 2 chữ số thập ph
 1. Mở lại AltStore/AltServer.
 2. Chọn **Bản Đồ Offline**.
 3. Ký/cài đè lại với cùng Apple ID và cùng Bundle ID.
-4. **Không gỡ app** nếu muốn giữ file bản đồ.
+4. Mở app; bản đồ vẫn nằm trong IPA.
+
+## Tùy chọn nâng cao
+
+Trong **Cài đặt > Dữ liệu bản đồ**, bạn có thể chọn thử một archive `.pmtiles` khác. Đây không phải bước bắt buộc; mỗi lần mở app, bản đồ Việt Nam tích hợp được ưu tiên.
 
 ## Lưu ý
 

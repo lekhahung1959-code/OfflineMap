@@ -1,14 +1,16 @@
-# Báo cáo kiểm thử Bản Đồ Offline
+# Báo cáo kiểm thử Bản Đồ Offline — All-in-one
 
 Ngày lập: **05/12/2026** (Asia/Saigon)
 
 ## Kết luận hiện tại
 
-- ✅ Đã hoàn thành mã nguồn SwiftUI/MapLibre, tài nguyên cục bộ, 25 bài tự kiểm tra, unit test và workflow GitHub Actions.
+- ✅ Đã hoàn thành mã nguồn SwiftUI/MapLibre, tài nguyên cục bộ, 20 unit test và workflow GitHub Actions.
+- ✅ Đã chuyển sang thiết kế **all-in-one**: `data-vietnam-z15.pmtiles` là resource của app, tự được chọn khi khởi động.
 - ✅ Đã kiểm tra archive PMTiles thật bằng Swift và công cụ `go-pmtiles`.
-- ⚠️ **Chưa build được IPA trong môi trường này** vì không có macOS/Xcode.
-- ⚠️ **Chưa cài/thử trên iPhone thật**. Chưa thể khẳng định app cài được, offline hiển thị đủ, GPS nền hay hiệu năng đạt.
-- ⚠️ Chưa chạy được `xcodebuild test`; 17 unit test đã chạy trên harness Linux, unit test iOS sẽ chạy trong workflow `macos-26 / Xcode 26.6`.
+- ✅ Workflow kiểm tra SHA-256 của bản đồ trong source, `.app` và file IPA.
+- ⚠️ **Chưa build được IPA all-in-one mới trong môi trường này** vì không có macOS/Xcode.
+- ⚠️ **Chưa cài/thử bản all-in-one trên iPhone thật**. Chưa thể khẳng định app cài được, offline hiển thị đủ, GPS nền hay hiệu năng đạt.
+- ⚠️ Chưa chạy được `xcodebuild test`; 17 unit test cũ đã chạy trên harness Linux, 20 unit test iOS sẽ chạy trong workflow `macos-26 / Xcode 26.6`.
 
 ## 1. Kiểm tra đã chạy và đạt
 
@@ -20,7 +22,9 @@ Ngày lập: **05/12/2026** (Asia/Saigon)
 | Unit test host PMTiles | ✅ | 7/7 test PMTiles chạy bằng Swift/XCTest trên Linux (header, Hilbert, MVT). |
 | Unit test host logic | ✅ | 8/8 test logic chạy bằng harness Linux với stub CoreLocation/định dạng; geometry và style dùng tài nguyên thật. |
 | Timeout self-test | ✅ | Harness Linux xác nhận bài nhanh thắng, bài chậm bị timeout và nhận cancellation; 2 unit test iOS đã thêm cho CI. |
-| Runtime style URL | ✅ | Style light/dark sinh URL riêng theo archive; glyph/sprite bắt đầu bằng `file://` (không còn `file://file://`), tile đúng dạng `pmtiles://file:///...`. |
+| Runtime style URL | ✅ | Style light/dark sinh URL riêng theo archive; glyph/sprite bắt đầu bằng `file://`, tile đúng dạng `pmtiles://file:///...`. |
+| Bản đồ tích hợp | ✅ | `FileLocator` tìm `Bundle.main/data-vietnam-z15.pmtiles` và ưu tiên archive này trước Documents. |
+| Unit test bundle | ✅ | Đã thêm test kiểm tra resource tồn tại, đúng 503.793.055 byte, header zoom 0–15 và được chọn đầu tiên. |
 | PMTiles header | ✅ | Magic/version/offset/toàn vẹn hợp lệ; 503.793.055 byte; center 105.7861815, 15.9642335. |
 | PMTiles structure | ✅ | `go-pmtiles verify` hoàn tất. |
 | Hilbert TileID | ✅ | Khớp các mẫu đặc tả, gồm `z12/x3423/y1763 = 19.078.479`. |
@@ -31,7 +35,7 @@ Ngày lập: **05/12/2026** (Asia/Saigon)
 | Ranh giới Việt Nam | ✅ | Hà Nội/Hải Phòng trong polygon; Vientiane ngoài polygon; 8 polygons. |
 | Nội suy GPS | ✅ | Midpoint giữa 2 fix đúng; course quay qua 350°→10° không nhảy sai. |
 | Camera policy | ✅ | Zoom đứng yên 17.4, giảm dần theo tốc độ; không xoay khi <1 m/s. |
-| Localizable.strings | ✅ | 106 khóa, không trùng; mọi khóa gọi tĩnh trong Swift đều có. |
+| Localizable.strings | ✅ | Mọi khóa gọi tĩnh trong Swift đều có; nội dung không yêu cầu chép bản đồ. |
 | Tài nguyên đã tối giản | ✅ | 15 file glyph (3 fontstack × 5 dải tiếng Việt) và 8 file sprite light/dark (@1x, @2x). |
 
 ### Tile mẫu đã đọc
@@ -59,21 +63,22 @@ Ngày lập: **05/12/2026** (Asia/Saigon)
 
 ## 3. Kiểm tra bắt buộc trên iPhone — CHƯA THỰC HIỆN
 
-Sau khi build và cài IPA, thực hiện theo thứ tự:
+Sau khi build và cài IPA all-in-one, thực hiện theo thứ tự:
 
-### Cài đặt và dữ liệu
+### Cài đặt và dữ liệu tích hợp
 
 - [ ] AltStore ký và cài thành công trên iPhone XS/XR iOS 18.
 - [ ] Mở app không crash.
 - [ ] Xóa/tắt 1 app sideload cũ để còn slot.
-- [ ] Chép `data-vietnam-z15.pmtiles` vào Files > Trên iPhone > Bản Đồ Offline.
-- [ ] App quét thấy file; Header và tile mẫu ✅.
-- [ ] Ký/cài đè bản mới cùng Bundle ID; file bản đồ vẫn còn.
-- [ ] Thiếu file/file hỏng/hết dung lượng: app không crash, có cách sửa.
+- [ ] Mở app lần đầu; bản đồ tự hiển thị, không có màn hình yêu cầu chép file.
+- [ ] **Kiểm tra > Chạy tất cả**: nhóm Dữ liệu bản đồ thấy ✅.
+- [ ] File `data-vietnam-z15.pmtiles` có trong IPA và khớp SHA-256.
+- [ ] Ký/cài đè bản mới cùng Bundle ID; bản đồ vẫn dùng được.
+- [ ] IPA sai/thiếu resource: app không crash, hiển thị cách sửa.
 
 ### Offline và bản đồ
 
-- [ ] Bật máy bay + tắt Wi-Fi; bản đồ vẫn hiển thị.
+- [ ] Bật máy bay + tắt Wi-Fi ngay từ lần mở đầu; bản đồ vẫn hiển thị.
 - [ ] Zoom toàn quốc → Hà Nội/Hải Phòng → tòa nhà.
 - [ ] Tòa nhà 3D có khối, camera nghiêng.
 - [ ] Đường, nước, công viên, ranh giới tỉnh hiển thị.

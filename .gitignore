@@ -1,0 +1,20 @@
+# The large map is downloaded/extracted by GitHub Actions and bundled into the IPA.
+# Keep it out of Git/source ZIPs; project.yml references the generated file.
+*.pmtiles
+*.mbtiles
+data-vietnam-z15.pmtiles
+
+# XcodeGen / local build output
+OfflineMap.xcodeproj/
+build/
+DerivedData/
+*.ipa
+Payload/
+*.xcresult
+.DS_Store
+
+# Node
+node_modules/
+
+# Local reports
+reports/

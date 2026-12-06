@@ -1,4 +1,4 @@
-# Tạo file IPA bằng GitHub Actions — không cần Mac
+# Tạo file IPA all-in-one bằng GitHub Actions — không cần Mac
 
 Bạn chỉ cần máy tính Windows/Mac có trình duyệt và tài khoản GitHub miễn phí. **Không cần dùng Terminal.**
 
@@ -8,6 +8,8 @@ Bạn chỉ cần máy tính Windows/Mac có trình duyệt và tài khoản Git
 2. Windows: bấm chuột phải vào file ZIP > **Giải nén tất cả**.
 3. Mac: bấm đúp vào file ZIP.
 4. Bạn sẽ thấy thư mục `OfflineMap` chứa `App`, `Tests`, `.github`, `project.yml`…
+
+Source ZIP **không chứa file bản đồ 504 MB**. Workflow sẽ tự tạo bản đồ trên macOS runner.
 
 ## 2. Tạo repo GitHub
 
@@ -29,7 +31,7 @@ Bạn chỉ cần máy tính Windows/Mac có trình duyệt và tài khoản Git
 5. Đợi tải xong.
 6. Bấm **Commit changes**.
 
-Không tải file `data-vietnam-z15.pmtiles` lên GitHub. File bản đồ được chép riêng vào iPhone.
+Không cần tải `data-vietnam-z15.pmtiles` lên GitHub.
 
 ## 4. Chạy workflow
 
@@ -38,17 +40,19 @@ Không tải file `data-vietnam-z15.pmtiles` lên GitHub. File bản đồ đư�
 3. Chọn **Build unsigned IPA** ở cột trái.
 4. Bấm **Run workflow**.
 5. Chọn branch `main` rồi bấm **Run workflow**.
-6. Đợi dấu chuyển sang màu xanh. Lần đầu có thể mất khoảng 10–20 phút.
+6. Đợi dấu chuyển sang màu xanh. Lần đầu có thể mất khoảng 15–30 phút do phải tạo bản đồ 504 MB.
 
 Workflow sẽ:
 
-- cài Node/XcodeGen;
+- cài Node/Go/XcodeGen;
 - sinh và kiểm tra style offline;
+- tải/extract `data-vietnam-z15.pmtiles` từ Protomaps nếu file chưa có;
+- kiểm tra kích thước và SHA-256 của bản đồ;
 - tạo Xcode project;
 - chạy unit test trên iPhone Simulator;
 - build app iOS chưa ký;
-- kiểm tra PMTiles không bị nhét vào app;
-- đóng `OfflineMap.ipa` và tính SHA-256.
+- kiểm tra bản đồ nằm trong `.app` và trong IPA;
+- đóng `OfflineMap.ipa` all-in-one và tính SHA-256.
 
 ## 5. Tải IPA
 
@@ -60,7 +64,7 @@ Workflow sẽ:
    - `SHA256SUMS.txt`
 5. Đưa `OfflineMap.ipa` vào AltStore/AltServer để ký và cài.
 
-IPA này **chưa ký**. AltStore sẽ ký bằng Apple ID của bạn.
+IPA này **chưa ký**. AltStore sẽ ký bằng Apple ID của bạn. Bản đồ đã nằm sẵn trong IPA; **không cần chép thêm file nào**.
 
 ## 6. Nếu workflow bị đỏ
 
@@ -72,6 +76,7 @@ IPA này **chưa ký**. AltStore sẽ ký bằng Apple ID của bạn.
 Lỗi thường gặp:
 
 - Chưa tải đủ thư mục `.github` → workflow không xuất hiện.
+- Protomaps đã xoá/đổi build `20261203.pmtiles` → cần cập nhật URL build trong workflow.
 - Chạy quá nhiều lần trên repo riêng → hết phút miễn phí; chờ sang tháng sau hoặc dùng repo công khai.
 - GitHub đổi phiên bản runner/Xcode → cần cập nhật `macos-26`/Xcode 26.6 trong workflow.
 
@@ -86,7 +91,6 @@ Khi có bản mới:
    - `CURRENT_PROJECT_VERSION: "1"` → `"2"`.
 4. Commit và chạy lại workflow.
 5. Cài đè IPA mới bằng AltStore với **cùng Bundle ID**.
-6. Không gỡ app nếu muốn giữ bản đồ trong Documents.
 
 ## Giới hạn Apple ID miễn phí
 
