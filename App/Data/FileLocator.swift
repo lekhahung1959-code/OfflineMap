@@ -24,7 +24,10 @@ enum FileLocator {
     }
 
     static var bundledArchiveURL: URL? {
-        Bundle.main.url(forResource: "data-vietnam-z15", withExtension: "pmtiles", subdirectory: "Map")
+        let url = Bundle.main.bundleURL
+            .appendingPathComponent("Map", isDirectory: true)
+            .appendingPathComponent(bundledArchiveName)
+        return FileManager.default.fileExists(atPath: url.path) ? url : nil
     }
 
     static func scanArchives() -> [MapArchive] {

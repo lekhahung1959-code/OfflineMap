@@ -3,7 +3,7 @@ import XCTest
 
 final class PMTilesTests: XCTestCase {
     func testBundledVietnamArchiveIsPresent() throws {
-        let url = try XCTUnwrap(Bundle.main.url(forResource: "data-vietnam-z15", withExtension: "pmtiles", subdirectory: "Map"))
+        let url = try XCTUnwrap(FileLocator.bundledArchiveURL)
         let values = try url.resourceValues(forKeys: [.fileSizeKey])
         XCTAssertEqual(values.fileSize, 503_793_055)
         let header = try PMTilesHeaderParser.parse(fileURL: url)
