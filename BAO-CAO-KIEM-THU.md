@@ -10,7 +10,8 @@ Ngày lập: **05/12/2026** (Asia/Saigon)
 - ✅ Workflow kiểm tra SHA-256 của bản đồ trong source, `.app` và file IPA.
 - ⚠️ **Chưa build được IPA all-in-one mới trong môi trường này** vì không có macOS/Xcode.
 - ⚠️ **Chưa cài/thử bản all-in-one trên iPhone thật**. Chưa thể khẳng định app cài được, offline hiển thị đủ, GPS nền hay hiệu năng đạt.
-- ⚠️ Chưa chạy được `xcodebuild test`; 17 unit test cũ đã chạy trên harness Linux, 20 unit test iOS sẽ chạy trong workflow `macos-26 / Xcode 26.6`.
+- ⚠️ CI gần nhất đã chạy 20 unit test: **17 đạt, 3 lỗi nil URL** cho archive tích hợp. Bản sửa mới bổ sung tìm archive qua bundle chứa code app, `Bundle(identifier:)`, `Bundle.allBundles`, `resourceURL` và thư mục cha của `.xctest`; đồng thời CI kiểm tra file trong `.app` trước khi chạy test. Cần chạy lại workflow để xác nhận.
+- ⚠️ Chưa chạy được `xcodebuild test` trong môi trường Linux; 20 unit test iOS sẽ chạy trong workflow `macos-26 / Xcode 26.6`.
 
 ## 1. Kiểm tra đã chạy và đạt
 
@@ -18,13 +19,14 @@ Ngày lập: **05/12/2026** (Asia/Saigon)
 |---|---|---|
 | Style generation | ✅ | `npm run styles` tạo light/dark/placeholder. |
 | Style validation | ✅ | `npm run check:styles`: không URL ngoài, source/layer hợp lệ, có 3D/mặt nạ, winding mặt nạ đúng và placeholder không bị lặp scheme `file://`. |
-| Swift syntax | ✅ | Parse được toàn bộ file `.swift` bằng Swift 6.0.3 frontend (Linux). Đây chỉ là kiểm tra cú pháp, không thay thế Xcode. |
+| Swift syntax | ✅ | 36 file `.swift` được parse bằng tree-sitter-swift; không còn lỗi cú pháp mới. Raw string trong `StyleLoader.swift` vẫn là false positive đã biết của parser. Đây chỉ là kiểm tra cú pháp, không thay thế Xcode. |
 | Unit test host PMTiles | ✅ | 7/7 test PMTiles chạy bằng Swift/XCTest trên Linux (header, Hilbert, MVT). |
 | Unit test host logic | ✅ | 8/8 test logic chạy bằng harness Linux với stub CoreLocation/định dạng; geometry và style dùng tài nguyên thật. |
 | Timeout self-test | ✅ | Harness Linux xác nhận bài nhanh thắng, bài chậm bị timeout và nhận cancellation; 2 unit test iOS đã thêm cho CI. |
 | Runtime style URL | ✅ | Style light/dark sinh URL riêng theo archive; glyph/sprite bắt đầu bằng `file://`, tile đúng dạng `pmtiles://file:///...`. |
-| Bản đồ tích hợp | ✅ | `FileLocator` tìm `Bundle.main/Map/data-vietnam-z15.pmtiles` và ưu tiên archive này trước Documents. |
-| Unit test bundle | ✅ | Đã thêm test kiểm tra resource tồn tại, đúng 503.793.055 byte, header zoom 0–15 và được chọn đầu tiên. |
+| Bản đồ tích hợp | ⚠️ | `FileLocator` đã tìm archive qua `Bundle.main`, bundle chứa code app, `Bundle(identifier:)`, `Bundle.allBundles`, `resourceURL` và thư mục cha của `.xctest`; ưu tiên archive này trước Documents. Chờ CI xác nhận sau sửa. |
+| Unit test bundle | ⚠️ | Đã thêm test kiểm tra resource tồn tại, đúng 503.793.055 byte, header zoom 0–15 và được chọn đầu tiên; CI mới kiểm tra trước file trong `.app` rồi mới chạy test. Chờ chạy lại. |
+| Tái lập dữ liệu | ✅ | `go-pmtiles v1.31.2 extract --region=App/Resources/geo/vietnam.geojson --maxzoom=15` tạo lại đúng 503.793.055 byte và SHA-256 `8fc8f6…f6be2f2`; `verify` đạt. |
 | PMTiles header | ✅ | Magic/version/offset/toàn vẹn hợp lệ; 503.793.055 byte; center 105.7861815, 15.9642335. |
 | PMTiles structure | ✅ | `go-pmtiles verify` hoàn tất. |
 | Hilbert TileID | ✅ | Khớp các mẫu đặc tả, gồm `z12/x3423/y1763 = 19.078.479`. |

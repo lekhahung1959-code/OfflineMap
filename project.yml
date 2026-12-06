@@ -24,6 +24,10 @@ targets:
     type: application
     platform: iOS
     deploymentTarget: "15.5"
+    preBuildScripts:
+      - name: Prepare bundled Vietnam map
+        script: |
+          /bin/bash "${SRCROOT}/tools/prepare-map.sh"
     sources:
       - path: App
         excludes:

@@ -3,7 +3,7 @@ import XCTest
 
 final class PMTilesTests: XCTestCase {
     func testBundledVietnamArchiveIsPresent() throws {
-        let url = try XCTUnwrap(FileLocator.bundledArchiveURL)
+        let url = try bundledURL()
         let values = try url.resourceValues(forKeys: [.fileSizeKey])
         XCTAssertEqual(values.fileSize, 503_793_055)
         let header = try PMTilesHeaderParser.parse(fileURL: url)
@@ -12,7 +12,7 @@ final class PMTilesTests: XCTestCase {
     }
 
     func testBundledArchiveIsSelectedFirst() throws {
-        let bundled = try XCTUnwrap(FileLocator.bundledArchiveURL)
+        let bundled = try bundledURL()
         let preferred = try XCTUnwrap(FileLocator.preferredArchive())
         XCTAssertEqual(preferred.url, bundled)
         XCTAssertTrue(preferred.isValid)
@@ -70,6 +70,10 @@ final class PMTilesTests: XCTestCase {
         var tile = Data([0x1A, UInt8(layer.count)])
         tile.append(layer)
         XCTAssertEqual(PMTilesDiagnostics.parseMVTLayerNames(tile), ["roads"])
+    }
+
+    private func bundledURL() throws -> URL {
+        try XCTUnwrap(FileLocator.bundledArchiveURL, FileLocator.bundledArchiveDiagnostics)
     }
 
     private func makeHeaderFile(magic: String = "PMTiles", version: UInt8 = 3, centerLongitude: Int32 = 0, centerLatitude: Int32 = 0) throws -> URL {

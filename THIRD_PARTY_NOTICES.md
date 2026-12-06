@@ -29,4 +29,4 @@ MapLibre Native có các thành phần phụ thuộc riêng. Bản phân phối 
 
 ## Phạm vi dữ liệu
 
-Archive `data-vietnam-z15.pmtiles` được cắt theo vùng bao quanh Việt Nam `102.1,8.4,109.6,23.4` và mặt nạ Natural Earth. Các tile ngoài mặt nạ không hiển thị. Archive hiện **không có dữ liệu riêng cho quần đảo Hoàng Sa và Trường Sa** vì ranh giới/vùng cắt đang dùng không bao gồm các tọa độ đó; đây là giới hạn dữ liệu cần ghi nhận khi kiểm thử.
+Archive `data-vietnam-z15.pmtiles` được cắt theo polygon Việt Nam trong `App/Resources/geo/vietnam.geojson` (Natural Earth 50m, 8 polygon), có bbox `102.127441,8.583252,109.444922,23.345215`, không cắt theo bbox hình chữ nhật. Các tile ngoài mặt nạ không hiển thị. Archive hiện **không có dữ liệu riêng cho quần đảo Hoàng Sa và Trường Sa** vì ranh giới/vùng cắt đang dùng không bao gồm các tọa độ đó; đây là giới hạn dữ liệu cần ghi nhận khi kiểm thử.

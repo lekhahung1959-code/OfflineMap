@@ -46,7 +46,7 @@ Workflow sẽ:
 
 - cài Node/Go/XcodeGen;
 - sinh và kiểm tra style offline;
-- tạo thư mục `App/Resources/Map` và tải/extract `data-vietnam-z15.pmtiles` vào đó nếu file chưa có;
+- chạy `tools/prepare-map.sh` để tạo thư mục `App/Resources/Map` và tải/extract `data-vietnam-z15.pmtiles` nếu file chưa có;
 - kiểm tra kích thước và SHA-256 của bản đồ;
 - tạo Xcode project;
 - chạy unit test trên iPhone Simulator;

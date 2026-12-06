@@ -59,7 +59,7 @@ final class LogicTests: XCTestCase {
     }
 
     func testBundledRuntimeStyleUsesPMTilesFileURL() throws {
-        let archiveURL = try XCTUnwrap(FileLocator.bundledArchiveURL)
+        let archiveURL = try XCTUnwrap(FileLocator.bundledArchiveURL, FileLocator.bundledArchiveDiagnostics)
         let runtimeURL = try StyleLoader.styleURL(theme: .light, archiveURL: archiveURL)
         let data = try Data(contentsOf: runtimeURL)
         let object = try JSONSerialization.jsonObject(with: data) as? [String: Any]
