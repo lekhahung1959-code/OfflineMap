@@ -46,7 +46,7 @@ enum FileLocator {
     }
 
     private static func makeArchive(from url: URL, resourceValues: URLResourceValues? = nil) -> MapArchive {
-        let values = resourceValues ?? try? url.resourceValues(forKeys: [.fileSizeKey, .contentModificationDateKey, .isRegularFileKey])
+        let values = resourceValues ?? (try? url.resourceValues(forKeys: [.fileSizeKey, .contentModificationDateKey, .isRegularFileKey]))
         let size = UInt64(max(0, values?.fileSize ?? 0))
         let parsedHeader: PMTilesHeader?
         let parseError: String?
