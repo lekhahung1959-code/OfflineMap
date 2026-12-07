@@ -18,7 +18,7 @@ concurrency:
 jobs:
   build:
     runs-on: macos-26
-    timeout-minutes: 45
+    timeout-minutes: 60
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
       HOMEBREW_NO_AUTO_UPDATE: 1
@@ -41,12 +41,12 @@ jobs:
           npm run styles
           npm run check:styles
 
-      - name: Verify map archive is not bundled
+      - name: Prepare and verify bundled Vietnam map
         run: |
-          if find App -type f \( -name '*.pmtiles' -o -name '*.mbtiles' \) | grep -q .; then
-            echo "ERROR: map archive found inside App resources" >&2
-            exit 1
-          fi
+          /bin/bash tools/prepare-map.sh
+          MAP_FILE="App/Resources/Map/data-vietnam-z15.pmtiles"
+          test "$(stat -f%z "$MAP_FILE")" = "503793055"
+          echo "8fc8f685fa199edd5ae31d37c2c4ac954f40d82fec786b1d89ff28140f6be2f2  $MAP_FILE" | shasum -a 256 -c -
           test -f App/Resources/geo/vietnam.geojson
           test -f "App/Resources/fonts/Noto Sans Regular/7680-7935.pbf"
           test -f App/Resources/sprites/light@2x.png
@@ -75,7 +75,23 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
-            test
+            build-for-testing
+
+          TEST_APP="build-tests/Build/Products/Debug-iphonesimulator/OfflineMap.app"
+          test -d "$TEST_APP"
+          test -f "$TEST_APP/Map/data-vietnam-z15.pmtiles"
+          echo "8fc8f685fa199edd5ae31d37c2c4ac954f40d82fec786b1d89ff28140f6be2f2  $TEST_APP/Map/data-vietnam-z15.pmtiles" | shasum -a 256 -c -
+
+          xcodebuild \
+            -project OfflineMap.xcodeproj \
+            -scheme OfflineMap \
+            -configuration Debug \
+            -destination 'platform=iOS Simulator,name=iPhone 17,OS=latest' \
+            -derivedDataPath build-tests \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            test-without-building
 
       - name: Build unsigned Release app
         run: |
@@ -100,10 +116,8 @@ jobs:
           test -d "$APP/fonts"
           test -d "$APP/sprites"
           test -d "$APP/geo"
-          if find "$APP" -type f -name '*.pmtiles' | grep -q .; then
-            echo "ERROR: PMTiles archive was bundled into the app" >&2
-            exit 1
-          fi
+          test -f "$APP/Map/data-vietnam-z15.pmtiles"
+          echo "8fc8f685fa199edd5ae31d37c2c4ac954f40d82fec786b1d89ff28140f6be2f2  $APP/Map/data-vietnam-z15.pmtiles" | shasum -a 256 -c -
           plutil -p "$APP/Info.plist"
           /usr/libexec/PlistBuddy -c 'Print :UIBackgroundModes:0' "$APP/Info.plist" | grep -x location
           FILE_SHARING=$(/usr/libexec/PlistBuddy -c 'Print :UIFileSharingEnabled' "$APP/Info.plist")
@@ -120,7 +134,9 @@ jobs:
           cp -R "build/Build/Products/Release-iphoneos/OfflineMap.app" Payload/
           find Payload -type d -name '_CodeSignature' -prune -exec rm -rf {} +
           find Payload -type f -name 'embedded.mobileprovision' -delete
-          zip -r -X OfflineMap.ipa Payload >/dev/null
+          zip -0 -r -X OfflineMap.ipa Payload >/dev/null
+          echo "8fc8f685fa199edd5ae31d37c2c4ac954f40d82fec786b1d89ff28140f6be2f2  -" > /tmp/expected-map.sha256
+          unzip -p OfflineMap.ipa Payload/OfflineMap.app/Map/data-vietnam-z15.pmtiles | shasum -a 256 -c /tmp/expected-map.sha256
           shasum -a 256 OfflineMap.ipa > SHA256SUMS.txt
           ls -lh OfflineMap.ipa
           cat SHA256SUMS.txt
@@ -133,4 +149,5 @@ jobs:
             OfflineMap.ipa
             SHA256SUMS.txt
           if-no-files-found: error
+          compression-level: 0
           retention-days: 14
